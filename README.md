@@ -9,16 +9,16 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Flutter-Material%203-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3" />
-    <img src="https://img.shields.io/badge/Dart-%5E3.12.2-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart ^3.12.2" />
-    <img src="https://img.shields.io/badge/State-Provider%206.x-2563EB?style=for-the-badge" alt="Provider" />
-    <img src="https://img.shields.io/badge/Storage-SharedPreferences-0284C7?style=for-the-badge" alt="SharedPreferences" />
-    <img src="https://img.shields.io/badge/Version-1.0.0-059669?style=for-the-badge" alt="Version 1.0.0" />
+    <img src="https://img.shields.io/badge/Flutter-Material%203-1F4D3A?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3" />
+    <img src="https://img.shields.io/badge/Dart-%5E3.12.2-2E6A51?style=for-the-badge&logo=dart&logoColor=white" alt="Dart ^3.12.2" />
+    <img src="https://img.shields.io/badge/State-Provider%206.x-4F8F75?style=for-the-badge" alt="Provider" />
+    <img src="https://img.shields.io/badge/Storage-SharedPreferences-6A7A5A?style=for-the-badge" alt="SharedPreferences" />
+    <img src="https://img.shields.io/badge/Version-1.0.0-0F2F24?style=for-the-badge" alt="Version 1.0.0" />
   </p>
   <p>
     <img src="https://img.shields.io/badge/Android-Release%20Verified-3DDC84?style=flat-square&logo=android&logoColor=black" alt="Android Release Verified" />
-    <img src="https://img.shields.io/badge/Windows-Native%20Desktop%20Verified-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows Native Desktop Verified" />
-    <img src="https://img.shields.io/badge/Category-Productivity%20%26%20Task%20Management-4F46E5?style=flat-square" alt="Productivity and Task Management" />
+    <img src="https://img.shields.io/badge/Windows-Native%20Desktop%20Verified-4F8F75?style=flat-square&logo=windows&logoColor=white" alt="Windows Native Desktop Verified" />
+    <img src="https://img.shields.io/badge/Category-Productivity%20%26%20Task%20Management-6A7A5A?style=flat-square" alt="Productivity and Task Management" />
   </p>
 </div>
 
@@ -49,8 +49,8 @@ For a detailed, beginner-friendly walkthrough of the codebase and engineering de
 - **Responsive Multi-Form-Factor UI**
   - Bottom `NavigationBar` on mobile (`< 600px`), compact `NavigationRail` (`600–959px`), and extended branded `NavigationRail` (`>= 960px`) with vertical scrolling on short desktop windows.
   - Desktop live-timer indicator pill in the `AppBar` when the timer runs while browsing other tabs.
-- **Light & Blueish Dark Themes**
-  - Custom Material 3 `AppTheme.lightTheme` and `AppTheme.darkTheme` (`System`, `Light`, and `Dark` mode selection plus quick toggle buttons).
+- **Soft Botanical Light & Forest Green Dark Themes**
+  - Calm nature-inspired Material 3 themes (`AppTheme.lightTheme` with pale botanical surfaces, muted green accents, and warm beige highlights; `AppTheme.darkTheme` with Deep Forest `#0F2F24`, Moss Shadow `#1F4D3A`, Eucalyptus `#4F8F75`, Sage Mist `#9FC3B2`, and Pale Lichen `#E7F1EC`), with `System`, `Light`, and `Dark` switching.
 
 ---
 
@@ -76,8 +76,8 @@ For a detailed, beginner-friendly walkthrough of the codebase and engineering de
       <sub><strong>Dashboard (Light Theme)</strong></sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/desktop-dark.png" alt="FocusDeck Desktop Blueish Dark Mode" width="100%" /><br />
-      <sub><strong>Dashboard (Blueish Dark Theme)</strong></sub>
+      <img src="docs/screenshots/desktop-dark.png" alt="FocusDeck Desktop Forest Green Dark Mode" width="100%" /><br />
+      <sub><strong>Dashboard (Forest Green Dark Theme)</strong></sub>
     </td>
   </tr>
   <tr>
@@ -199,7 +199,7 @@ student_productivity_manager/
 │   ├── services/
 │   │   └── storage_service.dart                     # SharedPreferences JSON persistence
 │   ├── theme/
-│   │   ├── app_colors.dart                          # Light, blueish dark, & semantic colors
+│   │   ├── app_colors.dart                          # Soft Botanical light, Forest Green dark, & semantic colors
 │   │   └── app_theme.dart                           # Material 3 ThemeData builders
 │   └── widgets/
 │       ├── daily_progress_card.dart

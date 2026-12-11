@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Builds Material 3 light and blueish dark themes for the application.
+/// Builds Material 3 Soft Botanical (light) and Forest Green (dark) themes.
 ///
 /// Using a dedicated theme class keeps `main.dart` minimal and guarantees that
-/// cards, buttons, app bars, and navigation widgets share consistent styling.
+/// cards, buttons, app bars, pickers, dialogs, and navigation widgets share
+/// consistent, calm visual styling across mobile and desktop screens.
 class AppTheme {
   const AppTheme._();
 
-  /// Clean light theme designed for bright study environments.
+  /// Soft Botanical light theme designed for calm daytime study.
   static ThemeData get lightTheme {
     const colorScheme = ColorScheme(
       brightness: Brightness.light,
@@ -23,17 +24,19 @@ class AppTheme {
       onSecondaryContainer: AppColors.lightOnSecondaryContainer,
       tertiary: AppColors.lightTertiary,
       onTertiary: AppColors.lightOnTertiary,
-      error: Color(0xFFDC2626),
-      onError: Colors.white,
+      tertiaryContainer: AppColors.lightTertiaryContainer,
+      onTertiaryContainer: AppColors.lightOnTertiaryContainer,
+      error: AppColors.lightError,
+      onError: AppColors.lightOnError,
       surface: AppColors.lightSurface,
       onSurface: AppColors.lightTextPrimary,
       onSurfaceVariant: AppColors.lightTextSecondary,
-      surfaceContainerLowest: Colors.white,
+      surfaceContainerLowest: Color(0xFFFFFFFF),
       surfaceContainerLow: AppColors.lightSurfaceLow,
       surfaceContainer: AppColors.lightSurface,
       surfaceContainerHigh: AppColors.lightSurfaceHigh,
-      surfaceContainerHighest: Color(0xFFDCE4F0),
-      outline: Color(0xFFCBD5E1),
+      surfaceContainerHighest: AppColors.lightSurfaceHighest,
+      outline: AppColors.lightOutline,
       outlineVariant: AppColors.lightBorder,
     );
 
@@ -42,10 +45,11 @@ class AppTheme {
       scaffoldBackground: AppColors.lightBackground,
       cardColor: AppColors.lightSurface,
       borderColor: AppColors.lightBorder,
+      textButtonForeground: AppColors.lightAccentText,
     );
   }
 
-  /// Blueish dark theme designed to reduce eye strain during night study.
+  /// Forest Green dark theme designed to reduce glare during evening study.
   static ThemeData get darkTheme {
     const colorScheme = ColorScheme(
       brightness: Brightness.dark,
@@ -59,8 +63,10 @@ class AppTheme {
       onSecondaryContainer: AppColors.darkOnSecondaryContainer,
       tertiary: AppColors.darkTertiary,
       onTertiary: AppColors.darkOnTertiary,
-      error: Color(0xFFF87171),
-      onError: Color(0xFF450A0A),
+      tertiaryContainer: AppColors.darkTertiaryContainer,
+      onTertiaryContainer: AppColors.darkOnTertiaryContainer,
+      error: AppColors.darkError,
+      onError: AppColors.darkOnError,
       surface: AppColors.darkSurface,
       onSurface: AppColors.darkTextPrimary,
       onSurfaceVariant: AppColors.darkTextSecondary,
@@ -68,8 +74,8 @@ class AppTheme {
       surfaceContainerLow: AppColors.darkSurfaceLow,
       surfaceContainer: AppColors.darkSurface,
       surfaceContainerHigh: AppColors.darkSurfaceHigh,
-      surfaceContainerHighest: Color(0xFF273A5C),
-      outline: Color(0xFF3B4F73),
+      surfaceContainerHighest: AppColors.darkSurfaceHighest,
+      outline: AppColors.darkOutline,
       outlineVariant: AppColors.darkBorder,
     );
 
@@ -78,6 +84,7 @@ class AppTheme {
       scaffoldBackground: AppColors.darkBackground,
       cardColor: AppColors.darkSurfaceLow,
       borderColor: AppColors.darkBorder,
+      textButtonForeground: AppColors.darkAccentText,
     );
   }
 
@@ -87,6 +94,7 @@ class AppTheme {
     required Color scaffoldBackground,
     required Color cardColor,
     required Color borderColor,
+    required Color textButtonForeground,
   }) {
     final baseTextTheme = ThemeData(
       useMaterial3: true,
@@ -98,7 +106,7 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldBackground,
       // Subtle hover tint used by desktop InkWell/button surfaces.
-      hoverColor: colorScheme.primary.withValues(alpha: 0.06),
+      hoverColor: colorScheme.primary.withValues(alpha: 0.08),
       textTheme: baseTextTheme.apply(
         bodyColor: colorScheme.onSurface,
         displayColor: colorScheme.onSurface,
@@ -116,6 +124,7 @@ class AppTheme {
       ),
       cardTheme: CardThemeData(
         color: cardColor,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
         // Clip ink ripples and hover highlights cleanly inside rounded corners.
@@ -125,14 +134,87 @@ class AppTheme {
           side: BorderSide(color: borderColor),
         ),
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colorScheme.surface,
+        modalBackgroundColor: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
+        headerBackgroundColor: colorScheme.primaryContainer,
+        headerForegroundColor: colorScheme.onPrimaryContainer,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: colorScheme.surface,
+        dialBackgroundColor: colorScheme.surfaceContainerLow,
+        dialHandColor: colorScheme.primary,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
       snackBarTheme: SnackBarThemeData(
+        backgroundColor: colorScheme.brightness == Brightness.dark
+            ? colorScheme.surfaceContainerHigh
+            : colorScheme.onSurface,
+        contentTextStyle: TextStyle(
+          color: colorScheme.brightness == Brightness.dark
+              ? colorScheme.onSurface
+              : colorScheme.surface,
+          fontWeight: FontWeight.w500,
+        ),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: colorScheme.primary,
+        linearTrackColor: colorScheme.surfaceContainerHighest,
+        circularTrackColor: colorScheme.surfaceContainerHighest,
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.onPrimary;
+          }
+          return colorScheme.onSurfaceVariant;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.primary;
+          }
+          return colorScheme.surfaceContainerHighest;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.transparent;
+          }
+          return colorScheme.outline;
+        }),
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: colorScheme.onSurfaceVariant,
+        textColor: colorScheme.onSurface,
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
         indicatorColor: colorScheme.primaryContainer,
         elevation: 0,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: isSelected
+                ? colorScheme.onPrimaryContainer
+                : colorScheme.onSurfaceVariant,
+          );
+        }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return TextStyle(
@@ -184,7 +266,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: colorScheme.primary,
+          foregroundColor: textButtonForeground,
           textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),

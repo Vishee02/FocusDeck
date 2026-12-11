@@ -218,8 +218,8 @@ class _WelcomeHeader extends StatelessWidget {
       statusIcon = Icons.warning_amber_rounded;
     } else if (totalTasks == 0) {
       statusText = 'Ready to plan';
-      pillBackground = colorScheme.primaryContainer;
-      pillForeground = colorScheme.onPrimaryContainer;
+      pillBackground = colorScheme.tertiaryContainer;
+      pillForeground = colorScheme.onTertiaryContainer;
       statusIcon = Icons.school_outlined;
     } else if (pendingTasks == 0) {
       final success = AppColors.success(theme.brightness);

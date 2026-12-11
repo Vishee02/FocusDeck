@@ -9,6 +9,7 @@ import 'package:student_productivity_manager/providers/focus_provider.dart';
 import 'package:student_productivity_manager/providers/task_provider.dart';
 import 'package:student_productivity_manager/screens/settings_screen.dart';
 import 'package:student_productivity_manager/services/storage_service.dart';
+import 'package:student_productivity_manager/theme/app_colors.dart';
 import 'package:student_productivity_manager/widgets/focus_overview_card.dart';
 import 'package:student_productivity_manager/widgets/focus_settings_card.dart';
 import 'package:student_productivity_manager/widgets/focusdeck_logo.dart';
@@ -507,15 +508,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Active mode: System'), findsOneWidget);
+    expect(find.text('Forest Dark Theme'), findsOneWidget);
+
+    final initialTheme = Theme.of(tester.element(find.byType(SettingsScreen)));
+    expect(initialTheme.brightness, Brightness.light);
+    expect(initialTheme.scaffoldBackgroundColor, AppColors.lightBackground);
+    expect(initialTheme.colorScheme.primary, AppColors.lightPrimary);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Dark'));
     await tester.pumpAndSettle();
 
     expect(find.text('Active mode: Dark'), findsOneWidget);
-    expect(
-      Theme.of(tester.element(find.byType(SettingsScreen))).brightness,
-      Brightness.dark,
-    );
+    final darkTheme = Theme.of(tester.element(find.byType(SettingsScreen)));
+    expect(darkTheme.brightness, Brightness.dark);
+    expect(darkTheme.scaffoldBackgroundColor, AppColors.darkBackground);
+    expect(darkTheme.colorScheme.surface, AppColors.darkSurface);
+    expect(darkTheme.colorScheme.primary, AppColors.darkPrimary);
 
     final savedTheme = await StorageService().loadThemeMode();
     expect(savedTheme, ThemeMode.dark);

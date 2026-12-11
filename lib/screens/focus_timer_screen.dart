@@ -314,7 +314,7 @@ class _FocusStatsPanel extends StatelessWidget {
                 value: focusProvider.todayGoalProgress,
                 minHeight: 7,
                 backgroundColor: colorScheme.surfaceContainerHighest,
-                color: colorScheme.secondary,
+                color: colorScheme.primary,
               ),
             ),
             const Divider(height: 24),

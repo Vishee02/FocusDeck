@@ -138,7 +138,17 @@ Inside screens (`DashboardScreen`, `TasksScreen`, `FocusTimerScreen`, `SettingsS
 
 ---
 
-## 9. Widget & Unit Testing Strategy
+## 9. Theme Architecture & `ThemeProvider`
+
+Visual styling is centralized across three files:
+
+- **[`lib/theme/app_colors.dart`](../lib/theme/app_colors.dart):** Defines named nature-inspired tokens for the **Soft Botanical** light theme (`#6A7A5A` Axolotl, `#8DAF9B` Morning Blue, `#BED2BA` Jet Stream, `#D7CBB2` Dark Vanilla, `#AAC4BC` Opal, plus accessible derived surface/text shades) and the **Forest Green** dark theme (`#0F2F24` Deep Forest, `#1F4D3A` Moss Shadow, `#4F8F75` Eucalyptus, `#9FC3B2` Sage Mist, `#E7F1EC` Pale Lichen), alongside brightness-aware semantic colors (`success`, `warning`, `danger`, `info`).
+- **[`lib/theme/app_theme.dart`](../lib/theme/app_theme.dart):** Constructs Material 3 `lightTheme` and `darkTheme` `ThemeData` objects via a shared `_buildThemeData` helper covering `AppBar`, `Card`, `Dialog`, `BottomSheet`, `DatePicker`, `TimePicker`, `SnackBar`, `ProgressIndicator`, `Switch`, `NavigationBar`, `NavigationRail`, buttons, chips, and inputs.
+- **[`lib/providers/theme_provider.dart`](../lib/providers/theme_provider.dart):** Manages `_themeMode` (`ThemeMode.system`, `ThemeMode.light`, or `ThemeMode.dark`). When set to `ThemeMode.system`, `isDarkActive(context)` checks `MediaQuery.platformBrightnessOf(context)`. Calling `setThemeMode()` or `toggleTheme()` updates state, notifies `Consumer<ThemeProvider>` in `main.dart`, and persists the preference in `SharedPreferences`.
+
+---
+
+## 10. Widget & Unit Testing Strategy
 
 All automated tests live in [`test/widget_test.dart`](../test/widget_test.dart):
 

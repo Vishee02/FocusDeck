@@ -41,7 +41,7 @@ class SettingsScreen extends StatelessWidget {
               secondary: Icon(
                 isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
               ),
-              title: const Text('Blueish Dark Theme'),
+              title: const Text('Forest Dark Theme'),
               subtitle: Text('Active mode: ${themeProvider.themeModeLabel}'),
               value: isDark,
               onChanged: (_) => themeProvider.toggleTheme(context),

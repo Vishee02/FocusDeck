@@ -141,7 +141,7 @@ class FocusOverviewCard extends StatelessWidget {
                 value: goalProgress,
                 minHeight: 8,
                 backgroundColor: colorScheme.surfaceContainerHighest,
-                color: colorScheme.secondary,
+                color: colorScheme.primary,
               ),
             ),
             SizedBox(height: compact ? 14 : 16),
